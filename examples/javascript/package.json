@@ -1,0 +1,12 @@
+{
+  "name": "interaction-check-state-examples",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "dependencies": {
+    "@reduxjs/toolkit": "2.13.0",
+    "react": "19.3.1",
+    "react-hook-form": "7.91.0",
+    "zustand": "5.0.16"
+  }
+}

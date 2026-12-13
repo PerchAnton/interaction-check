@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "name": "Reset uses the last loaded defaults",
+  "steps": [
+    {
+      "event": { "op": "read" },
+      "expect": { "title": "Original", "dirty": false, "touched": false }
+    },
+    {
+      "event": { "op": "edit", "title": "Draft" },
+      "expect": { "title": "Draft", "dirty": true, "touched": true }
+    },
+    {
+      "event": { "op": "load", "title": "Loaded from server" },
+      "expect": { "title": "Loaded from server", "dirty": false, "touched": false }
+    },
+    {
+      "event": { "op": "edit", "title": "Another draft" },
+      "expect": { "title": "Another draft", "dirty": true, "touched": true }
+    },
+    {
+      "event": { "op": "reset" },
+      "expect": { "title": "Loaded from server", "dirty": false, "touched": false }
+    }
+  ]
+}

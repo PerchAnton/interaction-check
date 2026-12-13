@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "name": "A new selector subscription starts from the current value",
+  "steps": [
+    {
+      "event": { "op": "subscribe" },
+      "expect": { "title": "A", "subscriptions": [[]] }
+    },
+    {
+      "event": { "op": "set", "title": "B" },
+      "expect": { "title": "B", "subscriptions": [[["A", "B"]]] }
+    },
+    {
+      "event": { "op": "unsubscribe" },
+      "expect": { "title": "B", "subscriptions": [[["A", "B"]]] }
+    },
+    {
+      "event": { "op": "set", "title": "C" },
+      "expect": { "title": "C", "subscriptions": [[["A", "B"]]] }
+    },
+    {
+      "event": { "op": "subscribe", "fireImmediately": true },
+      "expect": { "title": "C", "subscriptions": [[["A", "B"]], [["C", "C"]]] }
+    },
+    {
+      "event": { "op": "set", "title": "D" },
+      "expect": { "title": "D", "subscriptions": [[["A", "B"]], [["C", "C"], ["C", "D"]]] }
+    }
+  ]
+}

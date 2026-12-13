@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "name": "Removing the last entity clears both indexes",
+  "steps": [
+    {
+      "event": { "op": "add", "id": "doc" },
+      "expect": { "ids": ["doc"], "entityKeys": ["doc"] }
+    },
+    {
+      "event": { "op": "remove", "id": "doc" },
+      "expect": { "ids": [], "entityKeys": [] }
+    }
+  ]
+}
